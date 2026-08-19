@@ -1,0 +1,25 @@
+name: Probe ADIGA historical result years
+on:
+  push:
+    branches: [agent/adiga-selection-probe]
+    paths: [.github/workflows/adiga-selection-probe.yml]
+  pull_request:
+    branches: [main]
+    paths: [.github/workflows/adiga-selection-probe.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: git clone --depth 1 --branch agent/admissions-archive-300 https://github.com/baekguuu11-eng/chatgpt.git collector
+      - working-directory: collector
+        run: pip install requests beautifulsoup4
+      - working-directory: collector
+        run: python admissions_archive/probe_adiga_result_years.py
