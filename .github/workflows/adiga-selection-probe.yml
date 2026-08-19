@@ -1,4 +1,4 @@
-name: Probe ADIGA selection result codes
+name: Probe ADIGA historical result years
 on:
   push:
     branches: [agent/adiga-selection-probe]
@@ -20,11 +20,6 @@ jobs:
           python-version: '3.12'
       - run: git clone --depth 1 --branch agent/admissions-archive-300 https://github.com/baekguuu11-eng/chatgpt.git collector
       - working-directory: collector
-        run: pip install requests
+        run: pip install requests beautifulsoup4
       - working-directory: collector
-        run: python admissions_archive/probe_adiga_selection_codes.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: adiga-selection-code-probe
-          path: collector/selection_code_probe
-          retention-days: 7
+        run: python admissions_archive/probe_adiga_result_years.py
